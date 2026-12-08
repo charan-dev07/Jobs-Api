@@ -1,0 +1,14 @@
+// Implementation steps
+// Try completing these in order.
+// 1. Import Mongoose.
+// 2. Create a new Mongoose schema.
+// 3. Add the company field with its validation.
+// 4. Add the position field with its validation.
+// 5. Add the status field with its allowed values and default value of pending.
+// 6. Add the createdBy field, referencing the User model.
+// 7. Enable timestamps so Mongoose automatically records creation and update times.
+// 8. Export the model with the name Job.
+Field	Type	Required?	Additional constraints
+company	String	Yes	maxlength: 50
+position	String	Yes	maxlength: 100
+status	String	No	enum: ['interview', 'declined', 'pending']

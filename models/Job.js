@@ -1,0 +1,47 @@
+
+const mongoose = require('mongoose');
+
+const JobSchema  = new mongoose.Schema({
+
+    company: {
+        type: String,
+        required: [true,'please provide the company name'],
+        maxlength: 50
+    },
+
+    position: {
+        type: String,
+        required: [true,'please provide the position name'],
+        maxlength:100
+    },
+
+    status: {
+         type: String,
+         
+         enum:['interview', 'declined','pending'],
+         default:'pending'
+         
+    },
+
+    createdBy: {
+        type:mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        req: [true,'please provide user ']
+    }
+
+
+
+
+
+},{timestamps: true});
+
+module.exports = mongoose.model('Job', JobSchema);
+
+
+
+
+
+
+
+
+
