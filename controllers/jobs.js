@@ -10,6 +10,7 @@ return res.status(StatusCodes.OK).json({jobs});
 
 
 }
+
 const getJob = async (req,res)=>{
 
 const jobid  = req.params.id;
