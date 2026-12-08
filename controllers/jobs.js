@@ -12,6 +12,19 @@ return res.status(StatusCodes.OK).json({jobs});
 }
 const getJob = async (req,res)=>{
 
+const jobid  = req.params.id;
+const loggedid = req.user.userid;
+const job = await Job.findOne({
+    _id: jobid, 
+    createdBy:loggedid
+});
+
+if(!job){
+    throw new NotFoundError('No job with the id');
+
+}
+
+res.status(StatusCodes.OK).json({job});
 
 }
 
