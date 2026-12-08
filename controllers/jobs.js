@@ -35,7 +35,33 @@ const job = await Job.create(req.body);
 res.status(StatusCodes.CREATED).json({job});
 }
 const updateJob = async (req,res)=>{
-res.send('update job');
+
+const jobid = req.params.id;
+const userid  = req.user.userid;
+
+const {company, position}  = req.body;
+if(!company || !position){
+    throw new BadRequestError('Please provide both the company and the position');
+}
+
+const updatedJob = await Job.findOneAndUpdate({
+    _id: jobid,
+    createdBy:userid
+},req.body,
+{
+    new: true,
+    runValidators:true
+});
+
+if(!updateJob){
+    throw new NotFoundError('No job with the id ');
+}
+return res.status(StatusCodes.OK).json({updatedJob});
+
+
+
+
+
 }
 const deleteJob = async (req,res)=>{
 res.send('delete job');
