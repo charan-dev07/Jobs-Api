@@ -64,7 +64,27 @@ return res.status(StatusCodes.OK).json({updatedJob});
 
 }
 const deleteJob = async (req,res)=>{
-res.send('delete job');
+
+
+const jobid = req.params.id;
+const userid  = req.user.userid;
+
+
+const deletejob =await Job.findOneAndDelete({
+    _id : jobid,
+    createdBy:userid
+});
+
+
+if(!deletejob){
+    throw new NotFoundError('No job with the id ');
+}
+return res.status(StatusCodes.OK).json({deletejob});
+
+
+
+
+
 }
 
 module.exports = {
