@@ -3,7 +3,12 @@ const {StatusCodes} = require('http-status-codes')
 const {BadRequestError, NotFoundError}  = require('../errors');
 
 const getAllJobs = async (req,res)=>{
-res.send('get all jobs');
+
+const id = req.user.userid;
+const jobs = await Job.find({createdBy: id}).sort('createdAt');
+return res.status(StatusCodes.OK).json({jobs});
+
+
 }
 const getJob = async (req,res)=>{
 
