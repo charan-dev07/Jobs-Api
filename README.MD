@@ -438,7 +438,7 @@ Anyone can open the Swagger documentation and register their own account.
 
 For example:
 
-- Alex registers and adds a Google application.
+- Charan registers and adds a Google application.
 - Rahul registers and adds a Microsoft application.
 - John registers and adds an Amazon application.
 
