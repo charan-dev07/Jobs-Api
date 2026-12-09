@@ -198,8 +198,8 @@ Follow these instructions:
 
 ```json
 {
-  "name": "Alex Morgan",
-  "email": "alex.demo@example.com",
+  "name": "Charan",
+  "email": "charan.demo@example.com",
   "password": "DemoPass123"
 }
 ```
@@ -232,7 +232,7 @@ Find:
 
 ```json
 {
-  "email": "alex.demo@example.com",
+  "email": "charan.demo@example.com",
   "password": "DemoPass123"
 }
 ```
