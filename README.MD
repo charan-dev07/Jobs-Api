@@ -57,33 +57,19 @@ The application follows a client-server architecture.
 
 For protected operations, JWT authentication is used to identify the logged-in user and ensure that they can access only their own job applications.
 
-**Note:** This project is a backend API, not a complete job-search website with a frontend dashboard. Swagger UI provides an interactive interface for exploring and testing the backend.
+**An important distinction:** This project is a backend API, not a complete website with a frontend dashboard. It provides the functionality through API endpoints, which other applications or tools can communicate with.
 
 ---
 
-## 🚀 2. Try the Live Project Yourself!
+## 🎯 2. How Can Someone Try a Backend API?
 
-Now that you understand what the project does, you can try it yourself!
+Now imagine you have built this backend application and want someone else to explore and test it.
 
-The project is publicly deployed and connected to MongoDB Atlas. You can register an account, create job applications, update them, and test all the available operations directly through your browser.
+They open your project, but there is no traditional website with buttons, forms, or a dashboard to interact with.
 
-### [Open the Live API Documentation – Swagger UI →](https://jobs-api-99s5.onrender.com/api-docs/)
+So how would they communicate with your backend?
 
-You don't need to clone the repository, install Node.js, configure MongoDB, or write any code.
-
-Just open the link and follow the beginner-friendly instructions below.
-
-**Source Code:** [GitHub – charan-dev07/Jobs-Api](https://github.com/charan-dev07/Jobs-Api)
-
----
-
-## 🎯 3. Why Swagger UI? Why Did I Integrate It?
-
-Imagine you have developed a backend API and want someone else to try it.
-
-How would they use it?
-
-Without interactive API documentation, they would generally need to use a separate tool such as Postman or a command-line tool such as cURL.
+Normally, they would need a separate API testing tool such as **Postman** or a command-line tool such as **cURL**.
 
 They would have to:
 
@@ -92,25 +78,29 @@ They would have to:
 3. Figure out what information needs to be sent with each request.
 4. Manually enter the request URL and JSON data.
 5. Configure authentication headers and provide their JWT token for protected operations.
-6. Send the request and inspect the server's response.
+6. Send requests and inspect the server's responses.
 
 For someone unfamiliar with backend development, this process can be confusing and time-consuming.
 
-### This is why I integrated Swagger UI.
+### This is the problem I wanted to solve.
 
-Swagger provides an interactive interface where all the API endpoints are documented and can be tested directly from the browser.
+I wanted anyone visiting this project to be able to explore its functionality without first learning how to use Postman, constructing API requests manually, or writing code.
 
-You no longer need to manually construct requests or install a separate API testing tool just to explore this project.
+### That's why I integrated Swagger UI.
+
+**Swagger UI is an interactive API documentation tool that allows users to understand and test backend endpoints directly through their browser.**
+
+Instead of manually constructing requests, users can see the available operations, enter the required information, click a button, and immediately view the server's response.
 
 ### Without Swagger vs With Swagger
 
 | Without Swagger UI | With Swagger UI |
 |---|---|
 | Need a separate testing tool such as Postman or cURL. | Test directly from your browser. |
-| Need to know and configure the request URL and HTTP method. | All available endpoints and methods are displayed. |
-| Need to construct request bodies manually. | The expected request format is documented. |
-| Need to configure authentication headers manually in the testing tool. | Use the Authorize button to provide your JWT token. |
-| Need to send requests and inspect responses in a separate tool. | Click Execute and view the response on the same page. |
+| Need to know and configure the request URL and HTTP method. | Available endpoints and methods are displayed. |
+| Need to construct request bodies manually. | Expected request formats are documented. |
+| Need to configure authentication headers in the testing tool. | Use the Authorize button to provide your JWT token. |
+| Need to send requests and inspect responses separately. | Click Execute and view the response on the same page. |
 
 With Swagger UI, users can:
 
@@ -122,62 +112,107 @@ With Swagger UI, users can:
 - View response data and HTTP status codes.
 - Authorize themselves to access protected endpoints.
 
-**The main reason for integrating Swagger is to make the project easier to understand, explore, and test.**
+**The goal of integrating Swagger was to make the backend easier to explore, understand, and test.**
 
 It allows developers, recruiters, and even beginners with no prior API testing experience to interact with the project without first setting up Postman or writing code.
 
 ---
 
-# 🧪 4. Try the Live API – Step-by-Step Guide
+## 🚀 3. Try the Live Project Yourself!
 
-<badge color="success">No coding knowledge required</badge>
+Now that you understand what this project does, how a backend API is normally tested, and why Swagger makes the process easier, it's time to try it yourself!
 
-Follow these steps in order. You can complete the entire demonstration using just your browser.
+The project is publicly deployed and connected to MongoDB Atlas. You can register an account, create job applications, update them, and test all the available operations directly through your browser.
+
+### How will you try it?
+
+I've provided a complete, step-by-step tutorial in this README itself.
+
+You don't need any previous experience with APIs or backend development.
+
+Here's how it works:
+
+1. **Read the instructions** in this README.
+2. **Open Swagger UI** when a step asks you to perform an API operation.
+3. **Follow the instructions in this README** while interacting with the Swagger page.
+
+**Important:** The instructions are written in this README, not inside Swagger. Keep this README open while trying the project.
+
+You don't need to clone the repository, install Node.js, configure MongoDB, or write any code.
+
+---
+
+# 🧪 4. Step-by-Step Guide to Using the Live API
+
+**No coding knowledge required!** Follow these steps in order. You can complete the entire demonstration using just your browser.
 
 ### Before starting
 
-Open the [Live Swagger Documentation](https://jobs-api-99s5.onrender.com/api-docs/).
+You will be using two browser tabs:
 
-You will see two main sections:
+- **Tab 1 – This README:** Read the instructions and follow each step.
+- **Tab 2 – Swagger UI:** Perform the API operations described in the instructions.
+
+### A few buttons you'll see in Swagger
+
+| Button | What it does |
+|---|---|
+| **Try it out** | Allows you to enter your own information. |
+| **Execute** | Sends your request to the server. |
+| **Authorize** | Allows you to provide your login token for protected operations. |
+
+## Step 1 – Open Swagger UI
+
+Now open the interactive API documentation in a new browser tab:
+
+### [Open Jobs API – Swagger UI →](https://jobs-api-99s5.onrender.com/api-docs/)
+
+**Tip:** On your computer, hold `Ctrl` while clicking the link to open it in a new tab.
+
+Keep this README open. Switch between the two tabs whenever needed.
+
+Once Swagger opens, you will see two main sections:
 
 | Section | Purpose |
 |---|---|
 | Authentication | Create an account and log in |
 | Jobs | Create, view, update, and delete job applications |
 
-You will also see three important buttons:
+Let's start!
 
-- **Try it out:** Allows you to enter your own information.
-- **Execute:** Sends your request to the server.
-- **Authorize:** Allows you to provide your login token to access protected operations.
+## Step 2 – Register an account
 
-## Step 1 – Create your account
+First, you need an account.
 
 Under the Authentication section, find:
 
 `POST /api/v1/auth/register`
 
-1. Expand the endpoint.
-2. Click **Try it out**.
-3. Find the Request Body text box.
-4. Enter the following example:
+Follow these instructions:
+
+1. Switch to the Swagger tab.
+2. Expand the endpoint.
+3. Click **Try it out**.
+4. Find the Request Body text box.
+5. Enter the following example:
 
 ```json
 {
-  "name": "charan",
-  "email": "charan.demo@example.com",
+  "name": "Alex Morgan",
+  "email": "alex.demo@example.com",
   "password": "DemoPass123"
 }
 ```
 
-5. Replace the example details with your own test details.
-6. Click **Execute**.
+6. Replace the example details with your own test details.
+7. Click **Execute**.
 
 **Expected result: `201 Created`**
 
 Congratulations! Your account has been registered.
 
 **Important:**
+
 - Use a unique email address that hasn't already been registered.
 - Name must be between 3 and 50 characters.
 - Password must contain at least 6 characters.
@@ -185,7 +220,7 @@ Congratulations! Your account has been registered.
 
 Registration also returns a JWT token. We'll perform a separate login in the next step so you can experience the login process too.
 
-## Step 2 – Log in
+## Step 3 – Log in
 
 Find:
 
@@ -197,7 +232,7 @@ Find:
 
 ```json
 {
-  "email": "charan.demo@example.com",
+  "email": "alex.demo@example.com",
   "password": "DemoPass123"
 }
 ```
@@ -214,7 +249,7 @@ Think of it as a digital entry pass.
 
 It tells the server that you have successfully logged in. You need this token before accessing protected Jobs operations.
 
-## Step 3 – Copy your token
+## Step 4 – Copy your token
 
 Look at the login response.
 
@@ -230,16 +265,17 @@ Keep this token private, just like your password.
 
 The token expires after 30 days.
 
-## Step 4 – Authorize Swagger
+## Step 5 – Authorize Swagger
 
 Now we need to give Swagger your entry pass.
 
-1. Scroll to the top of the Swagger page.
-2. Find the **Authorize** button.
-3. Click it.
-4. Paste the token you copied.
-5. Click **Authorize** in the popup.
-6. Click **Close**.
+1. Switch to the Swagger tab.
+2. Scroll to the top of the page.
+3. Find the **Authorize** button.
+4. Click it.
+5. Paste the token you copied.
+6. Click **Authorize** in the popup.
+7. Click **Close**.
 
 **Important:** Paste only the raw token. Do not manually add the word `Bearer`. Swagger adds it automatically when sending requests.
 
@@ -247,7 +283,7 @@ You are now authorized to access the protected Jobs endpoints.
 
 If an operation returns `401 Unauthorized`, log in again and authorize Swagger using your new token.
 
-## Step 5 – Create your first job application
+## Step 6 – Create your first job application
 
 Under the Jobs section, find:
 
@@ -275,9 +311,9 @@ The API automatically identifies the user who is logged in and associates the ne
 
 You do not need to provide a `createdBy` field or user ID yourself.
 
-Keep the response open. You will need the job's `_id` for the next operations.
+**Important:** Keep the response open. You will need the job's `_id` for the next operations.
 
-## Step 6 – View all your job applications
+## Step 7 – View all your job applications
 
 Find:
 
@@ -293,7 +329,7 @@ You should receive a response containing your job applications.
 
 If you receive an empty array (`"jobs": []`), it means your account currently has no jobs. If you just created a job, make sure Swagger is authorized with the same account.
 
-## Step 7 – View a particular job
+## Step 8 – View a particular job
 
 Find:
 
@@ -301,7 +337,7 @@ Find:
 
 1. Expand the endpoint.
 2. Click **Try it out**.
-3. Go back to the response from Step 5 or Step 6.
+3. Go back to the response from Step 6 or Step 7.
 4. Find the `_id` field of your job.
 5. Copy its value.
 6. Paste it into the `id` input field.
@@ -313,7 +349,7 @@ You should now see the details of that particular job.
 
 **Important:** Enter only the actual ID. Do not type the curly braces `{}`.
 
-## Step 8 – Update your job application
+## Step 9 – Update your job application
 
 Imagine you applied to Google and your application has moved from pending to interview.
 
@@ -352,7 +388,7 @@ Supported application statuses:
 
 **Important:** This update operation expects all three fields: `company`, `position`, and `status`. Only these fields can be updated. You cannot change `createdBy`.
 
-## Step 9 – Delete your job application
+## Step 10 – Delete your job application
 
 Finally, let's remove a job application.
 
@@ -437,7 +473,7 @@ The API allows up to 100 requests per IP address every 15 minutes. Avoid repeate
 
 ---
 
-# ✨ 6. Main Features
+## ✨ 6. Main Features
 
 ### Authentication and Authorization
 
@@ -760,7 +796,7 @@ Building this project provided practical experience with:
 
 **Charan**
 
-[GitHub Profile](https://github.com/charan-dev07)
+GitHub: [charan-dev07](https://github.com/charan-dev07)
 
 ---
 
