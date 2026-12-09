@@ -1,4 +1,14 @@
 require('dotenv').config();
+const crypto = require('crypto');
+
+console.log(
+  'Mongo URI fingerprint:',
+  crypto
+    .createHash('sha256')
+    .update(process.env.MONGO_URI || '')
+    .digest('hex')
+    .slice(0, 12)
+);
 require('express-async-errors');
 const express = require('express');
 const app = express();
