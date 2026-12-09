@@ -1,176 +1,359 @@
-# Jobs API
+# Jobs API – Job Application Management System
 
-A RESTful Job Management API built with **Node.js, Express.js, and MongoDB**. It allows authenticated users to manage their job applications, track application statuses, and securely access their own data.
+A backend project that helps users keep track of their job applications.
 
-The API supports user authentication, authorization, CRUD operations, centralized error handling, and security middleware.
+You can create an account, log in, add jobs, view your jobs, update them, and delete them.
 
-## Live Deployment
+**You don't need to install anything to try this project. You can use it directly from your browser!**
 
-**Base URL:** [https://jobs-api-99s5.onrender.com/api-docs/](https://jobs-api-99s5.onrender.com/api/v1)
+< escape > </escape>
+## 🚀 Try the Project Yourself!
 
-> Note: The API routes are available under `/api/v1`. The base domain itself does not expose a homepage.
+### 👉 [CLICK HERE TO OPEN THE LIVE API](https://jobs-api-99s5.onrender.com/api-docs/)
 
-## Features
+Welcome to the interactive documentation of this project!
 
-### Authentication & Authorization
+You will see a page containing different buttons and API operations. Don't worry if you don't understand the technical terms. Just follow the instructions below.
 
-- User registration and login.
-- Password hashing using bcrypt.
-- JWT-based authentication.
-- Protected API endpoints.
-- User-specific job management.
-- Users can only view, update, and delete their own jobs.
+### What is Swagger and why did I add it?
 
-### Job Management
+Imagine building a machine but not giving anyone instructions on how to use it.
 
-- Create new job applications.
-- Retrieve all jobs belonging to the authenticated user.
-- Retrieve an individual job by its ID.
-- Update existing job applications.
-- Delete job applications.
+People wouldn't know which buttons to press or what information to enter.
 
-### Job Fields
+That's why I added **Swagger UI** to this project.
 
-| Field     | Type     | Description                                 |
-| --------- | -------- | ------------------------------------------- |
-| company   | String   | Company name (required, max 50 characters)  |
-| position  | String   | Job position (required, max 100 characters) |
-| status    | String   | Application status                          |
-| createdBy | ObjectId | Reference to the user who created the job   |
-| createdAt | Date     | Automatically generated creation date       |
-| updatedAt | Date     | Automatically generated update date         |
+Swagger acts like an instruction manual for the API. It allows anyone to:
 
-Supported application statuses:
+- See what the API can do.
+- Understand what information each operation needs.
+- Try the API directly from their browser.
+- See the results immediately.
+
+You don't need Postman, VS Code, or any coding knowledge to try it!
+
+---
+
+# 🧪 Let's Try It! (Step-by-Step)
+
+Follow these steps in order. Don't skip any steps.
+
+## Step 1 – Open the Swagger Page
+
+Click this link:
+
+👉 https://jobs-api-99s5.onrender.com/api-docs/
+
+You will see two main sections:
+
+- **Auth** – Used to create an account and log in.
+- **Jobs** – Used to add, view, change, and delete jobs.
+
+We will start with Auth.
+
+## Step 2 – Create Your Account
+
+Find this operation:
+
+`POST /api/v1/auth/register`
+
+1. Click the operation to expand it.
+2. Click the **Try it out** button.
+3. You will see a box containing some JSON text.
+4. Replace it with the following example:
+
+```json
+{
+  "name": "John",
+  "email": "john123@example.com",
+  "password": "John12345"
+}
+```
+
+5. Click the **Execute** button.
+
+That's it! You have registered your account.
+
+**Important:** Use your own email address, not the example address above. Each email can only be registered once.
+
+## Step 3 – Log In to Your Account
+
+Now find:
+
+`POST /api/v1/auth/login`
+
+1. Expand the operation.
+2. Click **Try it out**.
+3. Enter the same email and password you used while registering.
+
+```json
+{
+  "email": "john123@example.com",
+  "password": "John12345"
+}
+```
+
+4. Click **Execute**.
+
+You should receive a successful response containing something called a `token`.
+
+**What is this token?**
+
+Think of it as a temporary entry pass. It tells the API that you have successfully logged in.
+
+You need this pass before you can use the Jobs operations.
+
+## Step 4 – Give Swagger Your Entry Pass
+
+Now we need to tell Swagger that you have logged in.
+
+1. Find the **Authorize** button at the top of the Swagger page.
+2. Click it.
+3. Go back to your Login response.
+4. Find the word `"token"` and copy the long text next to it.
+5. Return to the Authorize popup.
+6. Paste the token into the input box.
+7. Click **Authorize**.
+8. Click **Close**.
+
+**Important:** Copy only the token text. Don't copy the quotation marks and don't add the word `Bearer`.
+
+Great! Swagger now knows that you are logged in.
+
+You can use the protected Jobs operations.
+
+## Step 5 – Add Your First Job!
+
+Now open the **Jobs** section.
+
+Find:
+
+`POST /api/v1/jobs`
+
+1. Expand it.
+2. Click **Try it out**.
+3. Enter the following information:
+
+```json
+{
+  "company": "Google",
+  "position": "Software Engineer Intern",
+  "status": "pending"
+}
+```
+
+4. Click **Execute**.
+
+Congratulations! You have added your first job.
+
+You should receive a successful response containing the job you created.
+
+**You don't need to enter your user ID.** The API automatically identifies which user created the job.
+
+## Step 6 – See Your Jobs
+
+Find:
+
+`GET /api/v1/jobs`
+
+1. Expand the operation.
+2. Click **Try it out**.
+3. Click **Execute**.
+
+You should now see the job you created in the response!
+
+This operation displays the jobs belonging to your account.
+
+## Step 7 – See One Particular Job
+
+Find:
+
+`GET /api/v1/jobs/{id}`
+
+This allows you to see one particular job.
+
+1. First, go to the response from Step 5 or Step 6.
+2. Find the `_id` field of your job.
+3. Copy its value.
+4. Open `GET /api/v1/jobs/{id}`.
+5. Click **Try it out**.
+6. Paste the copied ID into the `id` field.
+7. Click **Execute**.
+
+You should see the details of that particular job.
+
+## Step 8 – Update Your Job
+
+Let's say you applied to Google, but now you have received an interview invitation.
+
+Find:
+
+`PATCH /api/v1/jobs/{id}`
+
+1. Expand the operation.
+2. Click **Try it out**.
+3. Enter the job ID you copied earlier.
+4. In the request body, enter:
+
+```json
+{
+  "status": "interview"
+}
+```
+
+5. Click **Execute**.
+
+Your job status should now be updated to `interview`.
+
+Other supported statuses are:
 
 - `pending`
 - `interview`
 - `declined`
 
-The default status is `pending`.
+You can also update the company or position.
 
-### Error Handling
+## Step 9 – Delete Your Job
 
-- Centralized Express error-handling middleware.
-- Custom API errors.
-- Mongoose validation errors.
-- Duplicate key errors.
-- Invalid ObjectId handling.
-- Generic server error handling.
+Want to remove a job application?
 
-### Security
+Find:
 
-- Helmet for HTTP security headers.
-- CORS middleware.
-- Express Rate Limit (100 requests per IP within 15 minutes).
-- JWT authentication and ownership checks.
-- Password hashing with bcrypt.
+`DELETE /api/v1/jobs/{id}`
 
-## Tech Stack
+1. Expand the operation.
+2. Click **Try it out**.
+3. Enter the job ID.
+4. Click **Execute**.
 
-**Backend**
+Your job will be deleted.
 
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
+**Be careful:** This permanently deletes that job record from the database.
 
-**Authentication & Security**
+---
 
-- JSON Web Token (JWT)
-- bcryptjs
-- Helmet
-- CORS
-- express-rate-limit
+## 🎉 That's It!
 
-**Development & Testing**
+You have successfully:
 
-- Nodemon
-- Postman
-- Git and GitHub
+- Created an account.
+- Logged in.
+- Authenticated yourself.
+- Added a job.
+- Viewed your jobs.
+- Updated a job.
+- Deleted a job.
 
-**Deployment**
+You have now tried all the main features of this API!
 
-- Render
-- MongoDB Atlas
+---
 
-## API Documentation
+# 👥 Can Multiple People Use This API?
 
-Interactive Swagger UI: [`/api-docs`](https://jobs-api-99s5.onrender.com/api-docs). For local development, open `http://localhost:3000/api-docs` (or replace `3000` with the configured `PORT`).
+YES!
 
-All endpoints use the following base URL:
+Anyone can open the Swagger link and create their own account.
+
+For example:
+
+- John creates an account and adds Google as a job.
+- Rahul creates another account and adds Microsoft as a job.
+- Alex creates another account and adds Amazon as a job.
+
+All their accounts and jobs are stored in the connected MongoDB database.
+
+However, each person can only access and manage their own jobs.
+
+One user cannot view, update, or delete another user's jobs.
+
+**Important:** This is a public demonstration API. Please use sample information and test passwords only. Do not enter sensitive personal information or reuse an important password.
+
+---
+
+# ✨ Features
+
+### Authentication
+- User registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Protected routes.
+
+### Job Management
+- Create job applications.
+- View all your applications.
+- View an individual application.
+- Update job information and application status.
+- Delete job applications.
+- User-specific job management.
+
+### Security and Error Handling
+- Helmet security middleware.
+- CORS configuration.
+- Rate limiting.
+- Centralized error handling.
+- MongoDB validation and error handling.
+- User ownership checks.
+
+### API Documentation
+- Interactive Swagger UI.
+- Request and response documentation.
+- JWT authorization support.
+- Direct API testing from the browser.
+
+---
+
+# 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Node.js | Backend runtime |
+| Express.js | Building the API |
+| MongoDB | Database |
+| Mongoose | Database operations |
+| JWT | User authentication |
+| bcryptjs | Password hashing |
+| Helmet | Security headers |
+| CORS | Cross-origin requests |
+| Swagger UI | Interactive API documentation |
+| Postman | API testing |
+| Render | Deployment |
+| MongoDB Atlas | Cloud database |
+
+---
+
+# 🔗 API Endpoints
+
+Base URL:
 
 `https://jobs-api-99s5.onrender.com/api/v1`
 
-### Authentication Routes
+### Authentication
 
-| Method | Endpoint         | Description            | Access |
-| ------ | ---------------- | ---------------------- | ------ |
-| POST   | `/auth/register` | Register a new user    | Public |
-| POST   | `/auth/login`    | Login an existing user | Public |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/register` | Create an account |
+| POST | `/auth/login` | Log in |
 
-### Job Routes
+### Jobs
 
-| Method | Endpoint    | Description                                       | Access    |
-| ------ | ----------- | ------------------------------------------------- | --------- |
-| POST   | `/jobs`     | Create a job                                      | Protected |
-| GET    | `/jobs`     | Retrieve all jobs belonging to the logged-in user | Protected |
-| GET    | `/jobs/:id` | Retrieve a specific job                           | Protected |
-| PATCH  | `/jobs/:id` | Update a job                                      | Protected |
-| DELETE | `/jobs/:id` | Delete a job                                      | Protected |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/jobs` | Get all your jobs |
+| GET | `/jobs/:id` | Get a particular job |
+| POST | `/jobs` | Create a job |
+| PATCH | `/jobs/:id` | Update a job |
+| DELETE | `/jobs/:id` | Delete a job |
 
-### Example Requests
+---
 
-**Create a Job**
+# 💻 Want to Run the Project on Your Computer?
 
-`POST /jobs`
+You can also download the source code and run the project locally.
 
-Headers:
-
-- Authorization: Bearer `<JWT_TOKEN>`
-- Content-Type: application/json
-
-Request body:
-
-```json
-{
-  "company": "Google",
-  "position": "Software Engineer"
-}
-```
-
-The authenticated user's ID is automatically assigned to `createdBy`.
-
-**Update a Job**
-
-`PATCH /jobs/:id`
-
-```json
-{
-  "company": "Microsoft",
-  "position": "Backend Developer",
-  "status": "interview"
-}
-```
-
-**Get All Jobs**
-
-`GET /jobs`
-
-Returns only the jobs created by the authenticated user.
-
-### HTTP Status Codes
-
-| Status Code | Meaning                            |
-| ----------- | ---------------------------------- |
-| 200         | Request successful                 |
-| 201         | Resource created                   |
-| 400         | Bad request or validation error    |
-| 401         | Authentication required or invalid |
-| 404         | Resource not found                 |
-| 429         | Too many requests                  |
-| 500         | Internal server error              |
-
-## Getting Started
+### Requirements
+- Node.js
+- MongoDB database
+- Git
 
 ### 1. Clone the Repository
 
@@ -178,7 +361,7 @@ Returns only the jobs created by the authenticated user.
 git clone https://github.com/charan-dev07/Jobs-Api.git
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Open the Project
 
 ```bash
 cd Jobs-Api
@@ -190,9 +373,9 @@ cd Jobs-Api
 npm install
 ```
 
-### 4. Configure Environment Variables
+### 4. Create a `.env` File
 
-Create a `.env` file in the project root:
+Add the following environment variables:
 
 ```env
 PORT=3000
@@ -200,99 +383,48 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 ```
 
-Replace the placeholder values with your own credentials.
+Replace the example values with your own credentials.
 
-**Important:** Never commit your `.env` file or expose your database credentials or JWT secret.
+Never upload your `.env` file or share your database credentials.
 
-### 5. Start the Application
-
-For development:
+### 5. Start the Server
 
 ```bash
 npm run dev
 ```
 
-For production:
+Your API will be available at:
 
-```bash
-npm start
-```
+`http://localhost:3000`
 
-The server will start on the configured port, defaulting to `3000` locally.
+Swagger documentation will be available at:
 
-## Testing
-
-The API was tested using Postman.
-
-Testing included:
-
-- User registration and login.
-- Creating, retrieving, updating, and deleting jobs.
-- JWT authentication.
-- Multiple-user authorization.
-- Preventing users from accessing other users' jobs.
-- Invalid IDs and missing resources.
-- Input validation and error handling.
-- Testing deployed API endpoints.
-
-## Deployment
-
-The API is deployed using Render and connects to MongoDB Atlas.
-
-**Live API:** [https://jobs-api-99s5.onrender.com](https://jobs-api-99s5.onrender.com)
-
-The deployed application uses environment variables for database connectivity and authentication secrets.
-
-## Project Structure
-
-```text
-Jobs-Api/
-│
-├── controllers/
-│   ├── auth.js
-│   └── jobs.js
-│
-├── db/
-│   └── connect.js
-│
-├── errors/
-│
-├── middleware/
-│   ├── authentication.js
-│   ├── error-handler.js
-│   └── not-found.js
-│
-├── models/
-│   ├── Job.js
-│   └── User.js
-│
-├── routes/
-│   ├── auth.js
-│   └── jobs.js
-│
-├── app.js
-├── package.json
-├── package-lock.json
-├── .gitignore
-└── README.md
-```
-
-## Key Learning Outcomes
-
-Through this project, I gained practical experience with:
-
-- Building RESTful APIs using Express.js.
-- Designing MongoDB schemas and relationships.
-- Implementing JWT-based authentication.
-- Implementing authorization and user-specific data access.
-- Using Mongoose for database operations.
-- Building centralized error-handling middleware.
-- Applying backend security middleware.
-- Testing APIs using Postman.
-- Deploying Node.js applications using Render.
+`http://localhost:3000/api-docs/`
 
 ---
 
-**Author:** Charan
+# 📚 What I Learned
 
-**GitHub:** [https://github.com/charan-dev07](https://github.com/charan-dev07)
+Through this project, I gained practical experience with:
+
+- Building REST APIs using Express.js.
+- Working with MongoDB and Mongoose.
+- Implementing authentication and authorization.
+- Using JWT for protected routes.
+- Handling errors centrally.
+- Applying backend security practices.
+- Documenting APIs using Swagger.
+- Testing APIs using Postman.
+- Deploying backend applications using Render.
+
+---
+
+# 👨‍💻 Author
+
+**Charan**
+
+GitHub: [charan-dev07](https://github.com/charan-dev07)
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
