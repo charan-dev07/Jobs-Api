@@ -5,12 +5,37 @@ const app = express();
 const authRouter  = require('./routes/auth');
 const jobsRouter = require('./routes/jobs');
 const connectDB = require('./db/connect');
+
+
+//extra security packages
+const helmet = require('helmet');
+const cors = require('cors');
+
+const {rateLimit} = require('express-rate-limit');
+app.set('trust proxy', 1);
+app.use(express.json());
+app.use(helmet());
+app.use(cors());
+
+
+const rateLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    limit: 100,               // Maximum 100 requests per IP
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        msg: 'Too many requests, please try again later'
+    }
+});
+app.use(rateLimiter);
+
+
 // error handler
 const notFoundMiddleware = require('./middleware/not-found');
 const errorHandlerMiddleware = require('./middleware/error-handler');
 const authenticationMiddleware = require('./middleware/authentication');
 
-app.use(express.json());
+
 // extra packages
 
 // routes
