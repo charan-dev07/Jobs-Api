@@ -6,7 +6,7 @@ You can create an account, log in, add jobs, view your jobs, update them, and de
 
 **You don't need to install anything to try this project. You can use it directly from your browser!**
 
-< escape > </escape>
+ </escape>
 ## 🚀 Try the Project Yourself!
 
 ### 👉 [CLICK HERE TO OPEN THE LIVE API](https://jobs-api-99s5.onrender.com/api-docs/)
@@ -64,9 +64,9 @@ Find this operation:
 
 ```json
 {
-  "name": "John",
-  "email": "john123@example.com",
-  "password": "John12345"
+  "name": "charan",
+  "email": "charan123@example.com",
+  "password": "charan12345"
 }
 ```
 
@@ -88,8 +88,8 @@ Now find:
 
 ```json
 {
-  "email": "john123@example.com",
-  "password": "John12345"
+  "email": "charan123@example.com",
+  "password": "charan12345"
 }
 ```
 
@@ -256,7 +256,7 @@ Anyone can open the Swagger link and create their own account.
 
 For example:
 
-- John creates an account and adds Google as a job.
+- Charan creates an account and adds Google as a job.
 - Rahul creates another account and adds Microsoft as a job.
 - Alex creates another account and adds Amazon as a job.
 
