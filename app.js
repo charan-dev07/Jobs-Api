@@ -9,7 +9,6 @@ const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./config/swagger');
 
 
-//extra security packages
 const helmet = require('helmet');
 const cors = require('cors');
 
@@ -21,8 +20,8 @@ app.use(cors());
 
 
 const rateLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    limit: 100,               // Maximum 100 requests per IP
+    windowMs: 15 * 60 * 1000, 
+    limit: 100,               
     standardHeaders: true,
     legacyHeaders: false,
     message: {
@@ -31,22 +30,21 @@ const rateLimiter = rateLimit({
 });
 app.use(rateLimiter);
 
-// Public interactive API reference. Protected job operations still use the
-// authentication middleware mounted below their API route prefix.
+
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
     customSiteTitle: 'Jobs API Documentation'
 }));
 
 
-// error handler
+
 const notFoundMiddleware = require('./middleware/not-found');
 const errorHandlerMiddleware = require('./middleware/error-handler');
 const authenticationMiddleware = require('./middleware/authentication');
 
 
-// extra packages
 
-// routes
+
+
 app.use('/api/v1/auth',authRouter);
 app.use('/api/v1/jobs',authenticationMiddleware,jobsRouter);
 
