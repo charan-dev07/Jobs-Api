@@ -6,7 +6,7 @@ The API supports user authentication, authorization, CRUD operations, centralize
 
 ## Live Deployment
 
-**Base URL:** [https://jobs-api-99s5.onrender.com/api/v1](https://jobs-api-99s5.onrender.com/api/v1)
+**Base URL:** [https://jobs-api-99s5.onrender.com/api-docs/](https://jobs-api-99s5.onrender.com/api/v1)
 
 > Note: The API routes are available under `/api/v1`. The base domain itself does not expose a homepage.
 
