@@ -253,7 +253,7 @@ const options = {
       }
     }
   },
-  // swagger-jsdoc's glob parser expects forward slashes on Windows.
+
   apis: [path.join(__dirname, '..', 'routes', '*.js').replace(/\\/g, '/')],
   failOnErrors: true
 };
