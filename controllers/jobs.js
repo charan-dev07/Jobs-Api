@@ -45,10 +45,15 @@ if(!company || !position){
     throw new BadRequestError('Please provide both the company and the position');
 }
 
+const updates = {company, position};
+if (Object.prototype.hasOwnProperty.call(req.body, 'status')) {
+    updates.status = req.body.status;
+}
+
 const updatedJob = await Job.findOneAndUpdate({
     _id: jobid,
     createdBy:userid
-},req.body,
+},updates,
 {
     new: true,
     runValidators:true

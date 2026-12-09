@@ -95,6 +95,8 @@ The default status is `pending`.
 
 ## API Documentation
 
+Interactive Swagger UI: [`/api-docs`](https://jobs-api-99s5.onrender.com/api-docs). For local development, open `http://localhost:3000/api-docs` (or replace `3000` with the configured `PORT`).
+
 All endpoints use the following base URL:
 
 `https://jobs-api-99s5.onrender.com/api/v1`

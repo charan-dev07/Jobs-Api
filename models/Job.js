@@ -26,7 +26,7 @@ const JobSchema  = new mongoose.Schema({
     createdBy: {
         type:mongoose.Schema.Types.ObjectId,
         ref: 'User',
-        req: [true,'please provide user ']
+        required: [true,'please provide user ']
     }
 
 

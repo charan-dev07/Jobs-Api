@@ -1,20 +1,12 @@
 require('dotenv').config();
-const crypto = require('crypto');
-
-console.log(
-  'Mongo URI fingerprint:',
-  crypto
-    .createHash('sha256')
-    .update(process.env.MONGO_URI || '')
-    .digest('hex')
-    .slice(0, 12)
-);
 require('express-async-errors');
 const express = require('express');
 const app = express();
 const authRouter  = require('./routes/auth');
 const jobsRouter = require('./routes/jobs');
 const connectDB = require('./db/connect');
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./config/swagger');
 
 
 //extra security packages
@@ -38,6 +30,12 @@ const rateLimiter = rateLimit({
     }
 });
 app.use(rateLimiter);
+
+// Public interactive API reference. Protected job operations still use the
+// authentication middleware mounted below their API route prefix.
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
+    customSiteTitle: 'Jobs API Documentation'
+}));
 
 
 // error handler
