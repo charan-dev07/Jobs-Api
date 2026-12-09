@@ -54,7 +54,7 @@ const updatedJob = await Job.findOneAndUpdate({
     runValidators:true
 });
 
-if(!updateJob){
+if(!updatedJob){
     throw new NotFoundError('No job with the id ');
 }
 return res.status(StatusCodes.OK).json({updatedJob});
