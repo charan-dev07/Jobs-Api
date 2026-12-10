@@ -440,7 +440,7 @@ For example:
 
 - Charan registers and adds a Google application.
 - Rahul registers and adds a Microsoft application.
-- John registers and adds an Amazon application.
+- Alex registers and adds an Amazon application.
 
 All accounts and job applications are stored in the same connected MongoDB database.
 
